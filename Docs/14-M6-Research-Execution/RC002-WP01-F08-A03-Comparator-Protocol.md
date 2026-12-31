@@ -13,7 +13,7 @@
 | Priority | HIGH |
 | Original Experiment | M5-A03 — Controlled Denied-Access Activity |
 | Protocol Date | 2026-11-24 |
-| Protocol Status | DRAFT — NOT YET EXECUTED |
+| Protocol Status | APPROVED AND FROZEN - 2026-12-31; effective upon commit |
 | Research Hypothesis | H2 — Behavioral Differentiation |
 
 ## 2. Background
@@ -275,6 +275,10 @@ A successful checkpoint does not establish uninterrupted availability between me
 
 If an unexpected disruption occurs, stop the current experiment, preserve the available evidence, and restore the original firewall state before continuing.
 
+### 13.1 Approved standardized checkpoints (2026-12-31)
+
+For every official trial, retain the prescribed five TCP/22 attempts unchanged. After recording their outcomes and applicable firewall counters, execute three internal ICMP probes, one TCP/514 probe, one uniquely identified UDP/514 marker with collector receipt verification, one HTTP HEAD request from TELEMETRY-1 to SERVER-1, and three external ICMP probes. Verify routing, FORWARD rule state and NAT preservation. Complete the checks before stopping the trial capture. Record any exceptions separately. These controls are not counted as TCP/22 trial attempts.
+
 ## 14. Required Trial Dataset
 
 Create a new F08 dataset separate from the original A03 dataset.
@@ -420,15 +424,15 @@ The experiment is complete only after successful rule removal, restoration check
 | Historical TCP/22 restoration evidence reviewed | COMPLETE |
 | Current FORWARD chain prechecked | COMPLETE |
 | Current normal TCP/22 connectivity prechecked | COMPLETE |
-| F08 comparator protocol | DRAFT |
-| Protocol committed to Git | NOT YET |
+| F08 comparator protocol | APPROVED AND FROZEN |
+| Protocol committed to Git | Approval effective upon commit of this revision |
 | NORMAL trials | NOT STARTED |
 | DENIED trials | NOT STARTED |
 | RECOVERY trials | NOT STARTED |
 | Quantitative comparison | NOT STARTED |
 | WP01-F08 disposition | OPEN |
 
-No F08 experimental trial may begin until this protocol has been reviewed, frozen, and committed.
+Operator approval recorded on 2026-12-31. No official F08 trial may begin until this approved revision is committed.
 
 ---
 
