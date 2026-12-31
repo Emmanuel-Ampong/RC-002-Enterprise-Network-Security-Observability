@@ -2,7 +2,7 @@
 
 **Project:** Project Aegis — RC-002 Enterprise Network Security Observability
 **Experimental execution:** 29 November–30 December 2026 (UTC)
-**Status:** Supplementary connectivity trials complete; consolidated dataset, screenshot evidence and original trial logs archived and verified. Raw packet-capture validation remains pending. **Official WP01-F08 remains OPEN.**
+**Status:** Supplementary experiment and available evidence audit complete, with documented partial packet capture coverage. **Official WP01-F08 remains OPEN.**
 
 **Protocol deviation and disposition:** This experiment was executed using an active service-availability design that differed from the original A03 controlled-access comparator protocol dated 2026-11-24 (`Docs/14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator-Protocol.md`). This report supersedes the earlier draft classification of these data as F08 completion. The data and raw evidence are preserved unchanged under a proposed supplementary identifier, WP01-F08-SUPP. No official protocol measurements are inferred or retroactively substituted.
 
@@ -96,7 +96,7 @@ After Dropbear restarted, TCP/22 availability returned to 100% for the observed 
 - ICMP and HTTP were checked at the isolation checkpoint; their continuous availability across the full duration of the fault was not measured.
 - Probes were manually initiated with gaps between trials. The exact downtime, detection latency and recovery time cannot be established from these records. Timestamped service verification and first successful recovery probes are distinct observations; cross-host clock synchronization was not independently verified.
 - Automated alerts, passive telemetry correlation and detection false-positive/false-negative rates were not evaluated.
-- The original logs and screenshots are now archived. Raw packet-capture validation remains pending; the official WP01-F08 comparator remains open. Future experiments could repeat independent shutdown/recovery cycles and collect continuous time-aligned telemetry.
+- The original logs and screenshots are now archived. See [packet capture audit](F08-SUPP-Packet-Capture-Audit.md) for ten trial-associated handshakes, one distinct preflight connection, the T02 timestamp discrepancy and missing capture coverage for the other 65 attempts; the official WP01-F08 comparator remains open. Future experiments could repeat independent shutdown/recovery cycles and collect continuous time-aligned telemetry.
 
 ## 7. Disposition and evidence
 

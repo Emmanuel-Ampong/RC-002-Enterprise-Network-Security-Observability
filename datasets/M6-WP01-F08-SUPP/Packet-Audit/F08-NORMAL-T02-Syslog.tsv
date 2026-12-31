@@ -1,0 +1,12 @@
+frame.number	frame.time_utc	_ws.col.info
+1	2026-12-08T23:30:07.053113000Z	CRON.INFO: Dec  8 23:30:00 crond[1620]: USER root pid 1786 cmd run-parts /etc/periodic/15min\\n
+14	2026-12-08T23:32:53.684937000Z	AUTHPRIV.INFO: Dec  8 23:32:47 dropbear[1787]: Child connection from 192.168.30.10:53716\\n
+20	2026-12-08T23:32:53.705150000Z	AUTHPRIV.INFO: Dec  8 23:32:47 dropbear[1787]: Exit before auth from <192.168.30.10:53716>: Exited normally\\n
+24	2026-12-08T23:32:54.752672000Z	AUTHPRIV.INFO: Dec  8 23:32:48 dropbear[1788]: Child connection from 192.168.30.10:53726\\n
+30	2026-12-08T23:32:54.771285000Z	AUTHPRIV.INFO: Dec  8 23:32:48 dropbear[1788]: Exit before auth from <192.168.30.10:53726>: Exited normally\\n
+36	2026-12-08T23:32:55.823788000Z	AUTHPRIV.INFO: Dec  8 23:32:49 dropbear[1789]: Child connection from 192.168.30.10:53728\\n
+41	2026-12-08T23:32:55.839847000Z	AUTHPRIV.INFO: Dec  8 23:32:49 dropbear[1789]: Exit before auth from <192.168.30.10:53728>: Exited normally\\n
+46	2026-12-08T23:32:56.885553000Z	AUTHPRIV.INFO: Dec  8 23:32:50 dropbear[1790]: Child connection from 192.168.30.10:53744\\n
+52	2026-12-08T23:32:56.904990000Z	AUTHPRIV.INFO: Dec  8 23:32:50 dropbear[1790]: Exit before auth from <192.168.30.10:53744>: Exited normally\\n
+57	2026-12-08T23:32:57.957913000Z	AUTHPRIV.INFO: Dec  8 23:32:51 dropbear[1791]: Child connection from 192.168.30.10:53756\\n
+62	2026-12-08T23:32:57.975360000Z	AUTHPRIV.INFO: Dec  8 23:32:51 dropbear[1791]: Exit before auth from <192.168.30.10:53756>: Exited normally\\n
