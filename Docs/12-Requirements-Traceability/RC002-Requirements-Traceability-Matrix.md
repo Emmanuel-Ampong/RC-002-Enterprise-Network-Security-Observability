@@ -6,6 +6,7 @@
 **Project Aegis Phase:** OBSERVE
 **Document Version:** 0.1
 **Status:** Draft — Evidence Mapping in Progress
+**Evidence update:** 2027-01-01 — WP01-F08 reconciliation; corrective-action disposition effective upon operator acceptance and commit. Overall requirement statuses remain unchanged.
 
 ---
 
@@ -355,6 +356,11 @@ Consequently, the M4 results do not provide directly
 comparable quantitative baselines for every abnormal
 behavior scenario evaluated during M5.
 
+**WP01-F08 Baseline Evidence Update (M6):** Five official F08 NORMAL trials produced 25/25 successful TCP/22 connections, 25 matching SYN-ACKs and no observed matching SYN retransmissions. This supplies a directly comparable normal permitted-path reference for the original A03 denial scenario, rather than retroactively adding data to M4. The sample is limited to one endpoint pair, fixed attempt sequence and sampled observation windows; the N01 external ICMP control recorded 2/3 replies. Other baseline gaps remain. **Requirement status: PASS WITH LIMITATION — unchanged.**
+
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+
 **Outstanding Verification Work:**
 - Define consistent observation windows where required.
 - Establish quantitative routine Syslog event rates.
@@ -475,6 +481,14 @@ The original A02-T02 UDP/514 marker transmission and collector receipt remain un
 **Impact on FR-07 Requirement Status:** PASS WITH LIMITATION — unchanged.
 
 
+**WP01-F08 Quantitative Comparator and Recovery Evidence (M6):** NORMAL, DENIED and RECOVERY each included five complete trials and 25 TCP/22 attempts. Success proportions were 100%, 0% and 100%, with matching packet observations and 50 DROP packets/3000 IP bytes in DENIED. All five original A03 trial-summary records match the six shared quantitative measures in the F08 DENIED records. This addresses the scoped A03 comparison gap; historical A03 evidence is unchanged.
+
+Original invalid D01, interrupted D02 and incomplete P04 blocks are preserved separately. The DENIED condition was interrupted, P04 involved a restart before readiness/repeat, and external ICMP exceptions and cross-source timestamps remain explicit limitations. Distinct packet/connection patterns support the selected H2 behavioral comparison, not validated detection thresholds, malicious-intent inference or automated detection. **Requirement status: PASS WITH LIMITATION — unchanged.** WP01-F08 disposition: CLOSED WITH LIMITATIONS upon approval and commit.
+
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+
 **Outstanding Verification Work:**
 - Strengthen comparable normal-versus-abnormal baselines.
 - Investigate unexplained telemetry gaps.
@@ -529,6 +543,11 @@ analysis capability or validated time-based filtering.
 No automated detection, advanced correlation,
 or dedicated security analytics platform has
 been demonstrated.
+
+**WP01-F08 Supporting Search Evidence (M6):** Source logs, unique trial UDP/514 markers, retained packet captures and collector receipt logs were correlated for all 15 complete primary trials, supporting selected marker retrieval and packet-based analysis. No comprehensive time-based filtering or automated detection capability is demonstrated. **Requirement status: PARTIAL — unchanged.**
+
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 
 **Outstanding Verification Work:**
 - Define reproducible telemetry search procedures.
@@ -662,6 +681,11 @@ The current assessment does not establish that every
 experimental result is independently reproducible
 from the retained artifacts alone.
 
+**WP01-F08 Evidence Preservation Update (M6):** Consolidated manifests record 19 unique available packet capture originals (15 primary, two DENIED deviations, two preflight), nine archived raw device-log collections and 79 individually verified archived evidence files. Primary and deviation directories, evidence references, sizes and SHA-256 fingerprints are retained. Original P04 capture and some contemporaneous controls are unavailable; original D02 initial controls file was overwritten by recheck and is not fabricated. PCAPNG files remain local under the existing Git ignore policy. **Requirement status: PASS WITH LIMITATION — unchanged.**
+
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+
 **Outstanding Verification Work:**
 - Complete the requirements traceability review.
 - Audit retained evidence against experimental protocols.
@@ -730,6 +754,11 @@ A comprehensive regression suite with consistent
 before-and-after verification has not yet been
 formally demonstrated.
 
+**WP01-F08 Operational Recovery Evidence (M6):** Exact scoped rule removal, restored FORWARD/routing/NAT/forwarding, independent successful TCP/22 readiness and 25/25 primary RECOVERY connections support sampled restoration. All 15 complete primary trials recorded TCP/514 success, UDP/514 collector receipt and HTTP 200; internal ICMP 45/45 and external ICMP 44/45. Original N01 external loss, initial D02 interruption and incomplete original P04/post-restart repeat are retained. P04/P05 primary external RTT anomalies also remain. This is a documented selected regression subset, not a comprehensive WP-02 regression suite or continuous availability guarantee. **Requirement status: PASS WITH LIMITATION — unchanged.**
+
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+
 **Outstanding Verification Work:**
 - Define the required operational regression test set.
 - Establish expected results for each test.
@@ -789,6 +818,11 @@ additional clarification or environmental adjustments.
 
 Some M5 evidence gaps, timing limitations, and unexplained
 observations remain documented.
+
+**WP01-F08 Repeatability Update (M6):** The frozen protocol specifies addresses, intervention, attempt count, three-second timeout, two-second interval and observation point. Each complete condition repeats the five-attempt procedure across five trials, with captured and archived supporting evidence. Documented rule-state interruption, manual timing, original P04 missing evidence, and post-restart repeat constrain strict procedural reproduction; independent replication in a separate environment has not been established. **Requirement status: PASS WITH LIMITATION — unchanged.**
+
+- [Approved comparator protocol](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator-Protocol.md)
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
 
 **Outstanding Verification Work:**
 - Review experimental instructions for completeness.
@@ -860,6 +894,12 @@ and limitations also remain unresolved.
 The requirement-to-evidence audit is therefore partially
 complete, and full traceability has not yet been established.
 
+**WP01-F08 Traceability Update (M6):** This revision links the quantitative comparator, underlying dataset, evidence inventory, frozen procedure, and corrective-action disposition to the relevant functional/non-functional requirements. The 19-requirement inventory and original requirement statuses are retained; historical screenshot/dataset/claim audits remain incomplete. **Requirement status: PARTIAL — unchanged.**
+
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+- [M6 WP01 Evidence Audit](../14-M6-Research-Execution/RC002-M6-WP01-Evidence-Audit.md)
+
 **Outstanding Verification Work:**
 - Validate screenshot and dataset evidence references.
 - Verify that supporting artifacts substantiate the
@@ -930,6 +970,11 @@ during A03 remain an unresolved operational limitation.
 
 The existing results do not establish that telemetry
 collection has zero performance or availability impact.
+
+**WP01-F08 Preservation Update (M6):** Sampled operational checks verified the selected internal ICMP, TCP/514, UDP collector, HTTP, external ICMP and baseline configuration alongside controlled TCP/22 denial and restoration. Fourteen of 15 primary trials met the defined preservation checkpoints without a reachability exception. Original failures/rechecks and restart are preserved; no continuous availability or absence of performance impact is established. **Requirement status: PASS WITH LIMITATION — unchanged.**
+
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
 
 **Outstanding Verification Work:**
 - Define essential connectivity and service requirements.
@@ -1039,15 +1084,14 @@ experimental evidence.
 - No missing or duplicate A04 markers were reported.
 - M5 A02 recorded one missing UDP collector marker.
 - Some experimental evidence gaps remain documented.
-- Cryptographic verification of retained evidence
-  has not been formally demonstrated.
+- Selected retained evidence has been fingerprinted and verified during M6, including F08; comprehensive evidence integrity remains unverified.
 
 **Acceptance Criteria Assessment:**
 - Selected telemetry successfully retained: PASS
 - Completeness of controlled A04 marker collection: PASS
 - Completeness across all telemetry scenarios: PARTIAL
 - Protection against unauthorized alteration: NOT TESTED
-- Cryptographic evidence integrity verification: NOT TESTED
+- Cryptographic evidence integrity verification: PASS WITH LIMITATION (selected available artifacts)
 
 **Requirement Status:** PARTIAL
 
@@ -1065,14 +1109,17 @@ against unauthorized modification.
 The missing A02 UDP collector marker remains
 a documented completeness limitation.
 
-No formal file-hashing, integrity-monitoring,
-or chain-of-custody procedure has been verified.
+File hashing and reference comparisons have been verified for selected M6 artifacts. Comprehensive integrity monitoring, pre-fingerprint custody and protection against unauthorized alteration remain unverified.
+
+**WP01-F08 Integrity Verification (M6):** SHA-256 fingerprints of the 19 available unique original F08 PCAPNGs and nine raw-log archives are recorded, and all 79 included original archived evidence-file checksums were reverified. This demonstrates byte consistency of the selected available artifact copies and their reference fingerprints, not historical custody, authenticity before initial hashing, or complete telemetry delivery. Original missing/overwritten evidence and the earlier A02 marker gap remain explicitly documented. **Requirement status: PARTIAL — unchanged.**
+
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 
 **Outstanding Verification Work:**
 - Define integrity criteria for retained telemetry.
 - Preserve the unresolved original A02-T02 UDP/514 transmission and collector-receipt observations as historical evidence limitations. The investigation is complete under WP01-F06 (CLOSED WITH LIMITATIONS); a procedural omission remains plausible but unconfirmed.
-- Establish file-hashing procedures for evidence.
-- Verify hashes before and after evidence handling.
+- Extend the documented SHA-256 verification procedure to remaining evidence and maintain reference fingerprints.
+- Verify hashes before and after further evidence handling.
 - Review log storage permissions and modification risks.
 - Document evidence retention and integrity procedures.
 
@@ -1286,6 +1333,13 @@ not been completed.
 These limitations prevent an unrestricted assessment
 of documentation quality.
 
+**WP01-F08 Documentation Update (M6):** Consolidated results, comparator analysis, manifest and the reconciled corrective-action register make supported observations, exceptions, exclusion rationale and limited H2 interpretation explicit. Historical phase reports are retained as dated snapshots. The documentation review of other findings and complete evidence-reference validation remain outstanding. **Requirement status: PASS WITH LIMITATION — unchanged.**
+
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+- [M6 WP01 Evidence Audit](../14-M6-Research-Execution/RC002-M6-WP01-Evidence-Audit.md)
+
 **Outstanding Verification Work:**
 - Validate screenshot and dataset evidence references.
 - Verify that documented findings are supported by
@@ -1367,6 +1421,8 @@ enterprise-wide observability.
 - A03 demonstrated controlled TCP/22 denial behavior.
 - A04 generated 100 unique Syslog markers, all of
   which were observed at the collector.
+
+- F08 supplies a quantitative permitted/denied TCP/22 comparison and sampled recovery; the original M4 baseline remains unchanged. See [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md).
 
 **Identified Gap:**
 - Normal HTTP request rates were not measured using
@@ -1471,6 +1527,8 @@ NFR-05, NFR-08
 - The RTM maps all 19 requirements to
   supporting documentation.
 
+- F08 records a selected SHA-256 evidence inventory with 19 unique available captures, nine archives and 79 verified internal evidence-file hashes. See [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md).
+
 **Identified Gap:**
 - The cause of the missing A02 collector
   marker remains unresolved.
@@ -1478,9 +1536,7 @@ NFR-05, NFR-08
   records remain incomplete.
 - Screenshot, dataset, and claim-level
   evidence validation is unfinished.
-- Cryptographic integrity verification
-  of retained evidence has not been
-  formally demonstrated.
+- Cryptographic integrity verification is demonstrated for selected available M6 evidence; comprehensive verification and custody of retained evidence remain incomplete.
 - Independent reproduction of all
   experimental findings remains unverified.
 
@@ -1499,8 +1555,7 @@ integrity, completeness, or reproducibility.
 - Preserve the completed WP01-F06 investigation of the missing A02-T02 UDP/514 marker (CLOSED WITH LIMITATIONS). The original transmission and collector receipt remain unverified, and a procedural omission is plausible but not conclusively established. See [WP01-F06 Investigation Report](../14-M6-Research-Execution/RC002-M6-WP01-F06-A02-T02-Marker-Investigation.md).
 - Identify and document missing or
   inconsistent evidence.
-- Establish a lightweight SHA-256
-  evidence-hashing procedure.
+- Extend the documented lightweight SHA-256 evidence-hashing procedure to remaining relevant artifacts.
 - Record evidence integrity checks
   and retention procedures.
 - Reconcile requirement claims with
@@ -1531,6 +1586,8 @@ integrity, completeness, or reproducibility.
 - Transient external connectivity issues were
   documented during A03.
 
+- F08 establishes selected before/denied/post-removal checks and five complete recovery trials, retaining loss, interrupted trials and restart limitations. See [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md).
+
 **Identified Gap:**
 - A standardized operational regression suite
   has not been formally established.
@@ -1540,8 +1597,7 @@ integrity, completeness, or reproducibility.
   verified across every experimental condition.
 - The cause of the transient A03 external
   connectivity issue remains unresolved.
-- Recovery behavior has not been systematically
-  measured across controlled changes.
+- Recovery behavior has been sampled for the F08 TCP/22 rule change; a systematic regression/recovery suite across broader controlled changes remains incomplete.
 - The operational impact of telemetry collection
   has not been comprehensively evaluated.
 
@@ -1794,7 +1850,15 @@ The original A02-T02 missing UDP/514 marker was investigated under WP01-F06. A p
 
 **WP01-F06 Disposition:** CLOSED WITH LIMITATIONS.
 
-The original WP-01 proposed activities and acceptance criteria are preserved above as planning records. Other open findings, including WP01-F08 through WP01-F12, require further investigation and corrective action before WP-01 can be considered complete.
+The original WP-01 proposed activities and acceptance criteria are preserved above as planning records. As of that update WP01-F08 through WP01-F12 remained open.
+
+**Execution Update — 2027-01-01:** WP01-F08's frozen TCP/22 comparator has been executed, audited and reconciled with the RTM and formal H2 wording. The disposition is CLOSED WITH LIMITATIONS upon operator acceptance and commit of this update. Evidence supports 25/25 NORMAL successes, 25/25 DENIED timeouts (50 matching DROP packets and 3000 IP bytes), and 25/25 primary RECOVERY successes. All three extra blocks remain documented, including five original P04 timeouts and later restart. The original A03 dataset remains unmodified.
+
+After approved F08 closure, the corrective-action register has one CLOSED, seven CLOSED WITH LIMITATIONS, and four OPEN (WP01-F09–F12). Overall WP-01 remains IN PROGRESS; no unrelated research gap, hypothesis or requirement is administratively closed by this update.
+
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 
 **Supporting Evidence:**
 

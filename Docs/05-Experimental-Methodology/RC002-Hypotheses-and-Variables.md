@@ -242,3 +242,26 @@ or not testable rather than inferred.
 Final thresholds, sample sizes, observation durations, repetitions, and
 statistical methods remain to be determined during detailed
 experimental-methodology development.
+
+---
+
+### 11.1 M6 Evidence Update — WP01-F08 (2027-01-01)
+
+This is an evidence-status addendum, not a revision of the initial research question, hypotheses, null hypotheses, candidate variables or measurement definitions above.
+
+**H2 — Behavioral Differentiation / M-04:** The approved F08 A03 comparator evaluates one controlled network-path TCP/22 access condition (SERVER-1 to TELEMETRY-1). The 15 complete primary trials provide 25/25 normal successful connections, 25/25 denied timeouts with five initial SYNs and five retransmissions per trial, and 25/25 successful primary recovery connections. Normal and recovery captures showed matching SYN-ACKs without observed matching SYN retransmissions; denied captures showed no matching SYN-ACK, with 50 DROP packets/3000 IP bytes across the five denied trials. The historical A03 trial-summary counts match all six shared quantitative measures across the five denied trial-number comparisons. F08 adds new comparable observations; it does not retrospectively change M4 or M5.
+
+**Scoped interpretation:** The evidence supports H2's predicted measurable difference for the tested controlled access-denial comparison. It does not establish a validated detection rule or threshold, statistical rejection of H02 across the research domain, reliable classification of unknown traffic, or automated intrusion/anomaly detection. Fixed condition order, repeated attempts, one endpoint pair, unequal capture windows, rule-state interruption, extra invalid/incomplete executions and reported GNS3 restart constrain interpretation. Timing comparisons across clocks are not an established delivery-latency measurement. The broader H2 evaluation (including M-04 differentiation criteria/threshold validation) remains open under WP01-F11 and WP-05.
+
+**H3 — Operational Preservation / M-05:** F08 supplies supporting checkpoint evidence (selected services and routing/NAT preserved in complete trials; external ICMP 44/45, 14/15 primary trial preservation PASS, independent restoration checks). Original N01 loss, interrupted D02 and incomplete P04 including five timeouts and restart before successful repeat, and elevated recovery RTT are documented. These do not demonstrate uninterrupted operation of the inherited RC-001 environment or full before/after observability-architecture evaluation. The original H3 question and null remain unchanged; full hypothesis evaluation is not concluded here.
+
+**H1 and M-03:** No new overall H1 or independent cross-source event-delivery latency conclusion is established by F08. Multi-site coverage and the timing-dependent research limitations remain separate.
+
+**Evidence references:**
+- [Approved F08 comparator protocol](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator-Protocol.md)
+- [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+- [F08 A03 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+- [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+- [WP01 Evidence Audit](../14-M6-Research-Execution/RC002-M6-WP01-Evidence-Audit.md)
+
+This addendum reports supported observations and research boundaries. Administrative closure of the scoped F08 corrective action with limitations does not close F11 or establish complete acceptance of H2 or H3.
