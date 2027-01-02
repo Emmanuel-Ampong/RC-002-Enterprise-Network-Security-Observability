@@ -8,6 +8,8 @@
 **Report Date:** 2026-10-12
 **Corrective-action update:** 2027-01-01 — WP01-F08 closure revision; effective upon operator acceptance and commit. Original audit date and historical observations retained.
 
+**Corrective-action update:** 2027-01-02 — WP01-F09 evidence reconciliation; operator approval recorded, effective upon destination archive checksum verification and commit. Historical A04 records and limitations retained.
+
 ---
 
 ## 1. Purpose and Scope
@@ -86,13 +88,15 @@ M5 contains four controlled experimental scenarios:
 | A01 — Connection Frequency | 5 | Result report, trial CSV, screenshots, and five independently inspected packet captures available |
 | A02 — Destination and Service Diversity | 5 | Result report, trial CSV, and screenshots available; unresolved T02 UDP/514 marker observation |
 | A03 — Controlled Denied Access | 5 | Result report, trial CSV, and screenshots available; operational recovery and comparator limitations remain |
-| A04 — Infrastructure Event Burst | 5 | Result report, trial CSV, and screenshots available; trial exceptions, protocol documentation, and timestamp limitations remain |
+| A04 — Infrastructure Event Burst | 5 | Result report, trial CSV, 31 supplied screenshots and recovered historical collector extract reviewed under F09; trial exceptions, incomplete protocol and timestamp limitations retained |
 
 The four M5 result reports were reviewed against their corresponding trial-summary CSV records, with no numerical inconsistencies identified in the reviewed fields.
 
 The evidence inventory identified 87 M5 screenshots: four associated with A01, twenty with A02, thirty-three with A03, and thirty with A04.
 
 Screenshot inventory counts establish file availability, not independent verification of every image's contents.
+
+**F09 inventory update (2027-01-02):** The later supplied A04 review archive contained 31 screenshots and four documents; all 31 screenshots were inspected. The historical audit recorded 30 A04 screenshots and 87 total M5 screenshots. The one-image difference is recorded without inferring when or why it arose; the historical total is not recomputed without re-inventorying the other scenarios. Historical collector records were also recovered from TELEMETRY-1 and preserved in a separate M6 dataset; see Section 4.2.5.
 
 **Assessment:** AVAILABLE WITH LIMITATIONS — EVIDENCE COMPLETENESS AND MEASUREMENT GAPS REMAIN.
 
@@ -278,7 +282,11 @@ Clock synchronization was not verified, so precise event-delivery latency cannot
 
 The experiment also lacks a quantitative M4 normal Syslog event-rate comparator.
 
-**Audit disposition:** Reported marker counts internally consistent; operational exceptions, documentation gaps, and timing limitations remain.
+**F09 evidence reconciliation (2027-01-02):** Recovered trial-marker records from the original source-specific collector log corroborate 100 distinct intended identifiers and all five recorded collector timestamp ranges. Each trial contains E01–E20 exactly once. The supplied archive was independently decoded and both embedded SHA-256 checksums reverified. The recovered extract resolves the T02 numeric-count evidence gap without altering the original screenshot; it does not recreate missing T01 generation or operational-check screenshots, establish clock synchronization, or authenticate the historical UDP sender.
+
+HTTP checks shown were local to SERVER-1; internal ICMP separately supports cross-zone reachability. Discrete pre/post checks, including the T01 and T04 pretrial exceptions, do not prove uninterrupted availability. No new A04 generation was executed during this reconciliation.
+
+**Audit disposition:** CLOSED WITH LIMITATIONS for WP01-F09 upon the operator-approved checksum/commit gate. The scoped reconciliation, missing-evidence inventory and limitations are documented in [F09 A04 Evidence Reconciliation](RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md) and Section 4.2.5. Original A04 classifications are unchanged, and F10 delivery latency remains OPEN.
 
 ### 3.7 Integrity and Reproducibility Conclusions
 
@@ -286,7 +294,7 @@ The audit establishes that substantial M3–M5 evidence is retained and that the
 
 It does not establish a complete historical chain of custody for every artifact.
 
-The initial audit identified screenshot inspection, timestamp discrepancies, the A02 T02 UDP/514 observation, comparator coverage, operational recovery, and security verification as corrective-action matters. The current dispositions are governed by the register in Section 4.2, including documented limitations on administratively closed findings. F08 now adds a selected TCP/22 comparator and sampled recovery verification; broader differentiation thresholds, A04 documentation and latency, and telemetry security remain open. Continue preservation of evidence references and experimental exceptions.
+The initial audit identified screenshot inspection, timestamp discrepancies, the A02 T02 UDP/514 observation, comparator coverage, operational recovery, and security verification as corrective-action matters. The current dispositions are governed by the register in Section 4.2, including documented limitations on administratively closed findings. F08 adds a selected TCP/22 comparator and sampled recovery verification; F09 reconciles A04 retained evidence and exceptions, with 100/100 historical markers independently corroborated. Broader differentiation thresholds, A04 delivery latency, and telemetry security remain open. Continue preservation of evidence references and experimental exceptions.
 
 These findings inform the remaining M6 work packages and must be reflected accurately in subsequent requirements-traceability updates.
 
@@ -316,7 +324,7 @@ A finding is marked **CLOSED** only when its corrective action has been complete
 | WP01-F06 | A02 T02 UDP/514 marker was not confirmed in retained evidence | HIGH | Investigate the missing transmission/receipt observation, preserve historical uncertainty, and document suspected procedural omission in [F06 Investigation Report](RC002-M6-WP01-F06-A02-T02-Marker-Investigation.md) | CLOSED WITH LIMITATIONS |
 | WP01-F07 | A02 trial records lack quantitative packet, byte, and duration metrics | MEDIUM | Define and collect measurable traffic-diversity observations | CLOSED WITH LIMITATIONS |
 | WP01-F08 | A03 lacks a complete normal-versus-denied comparator | HIGH | Establish controlled comparator evidence and verify operational recovery; see [F08 Comparator Analysis](RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md) and Section 4.2.4 | CLOSED WITH LIMITATIONS |
-| WP01-F09 | A04 contains trial exceptions and incomplete supporting documentation | MEDIUM | Reconcile trial records, identify missing evidence, and preserve explicit limitations | OPEN |
+| WP01-F09 | A04 contains trial exceptions and incomplete supporting documentation | MEDIUM | Reconcile trial records, identify missing evidence, and preserve explicit limitations; see [F09 A04 Evidence Reconciliation](RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md) and Section 4.2.5 | CLOSED WITH LIMITATIONS |
 | WP01-F10 | A04 event-delivery latency cannot be established without verified clock synchronization | HIGH | Validate time synchronization before making quantitative latency claims | OPEN |
 | WP01-F11 | Normal-versus-abnormal detection thresholds have not been validated | HIGH | Define and test measurable differentiation criteria without assuming malicious intent | OPEN |
 | WP01-F12 | Telemetry security and access protections remain incompletely verified | HIGH | Conduct authorized configuration and access-control verification | OPEN |
@@ -407,6 +415,36 @@ Limitations: The screenshots do not independently authenticate sender identity, 
 
 **Closure decision:** CLOSED WITH LIMITATIONS, effective upon operator acceptance of the documented deviations, verification of the local evidence/reference checks, and commit of the reconciliation. No remaining F09–F12 corrective action is closed by this decision.
 
+### 4.2.5 WP01-F09 — A04 Historical Evidence Reconciliation
+
+**Scope:** Original M5 A04 trials T01–T05 (9–11 October 2026). Review of the incomplete frozen scenario protocol, master M5 methodology, trial summary, original result report and all 31 supplied A04 screenshots. No new A04 trial was executed.
+
+**Recovered evidence:** On 2 January 2027, the operator extracted historical A04 trial-marker lines from TELEMETRY-1's original source-specific log (`/var/log/remote/192.168.20.10/syslog.log`). The operator verified 100 lines, 100 unique identifiers, 20 in every trial and exact comparison with the expected marker set (exit 0). Independent reconstruction of the transferred Base64 archive matched the operator's SHA-256 reference. Both embedded file checksums were independently reverified, and the 100 records were programmatically checked for the expected source field, tag and exact T01–T05/E01–E20 identifier set. All five first/last recorded collector timestamp pairs agree with the historical CSV.
+
+| Metric | Original A04 summary | Recovered collector extract |
+|---|---:|---:|
+| Intended markers | 100 | 100 expected identifiers |
+| Received records | 100 | 100 |
+| Unique identifiers | 100 | 100 |
+| Missing identifiers | 0 | 0 |
+| Duplicate identifiers | 0 | 0 |
+| Per-trial completeness | 20/20 in every trial | 20/20 in every trial |
+
+**Evidence integrity:** The [recovered archive](../../datasets/M6-WP01-F09/F09-A04-Collector-Evidence.tar.gz) contains the filtered historical collector extract, dated verification log and internal checksum manifest. Archive SHA-256: `29e6e22cdc6fe69ba86aa18b5ec6a5b87d2976dea1d775996a72ca19a73d8e7b`; collector extract SHA-256: `ca3f1df1cabf2ac9ac2f171e351788c89e934adedc91e62da902705f54ecc264`. These hashes establish byte consistency for the recovered copies, not independent authentication of historical syslog senders or custody before hashing. The operator confirmed the destination filename; final repository-copy checksum verification is required before committing the approved closure. The detailed inventory, constituent hashes and trial reconciliation appear in the [F09 A04 Evidence Reconciliation](RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md) report.
+
+**Retained limitations and exceptions:**
+
+- T01: original generation/operational-check screenshots unavailable; reported pretrial external ICMP loss 33%, post-trial 0%. Historical operational classification PASS_WITH_EXCEPTION retained.
+- T02: numeric total not clearly visible in the original count screenshot. Recovered historical records independently establish exactly 20 distinct identifiers; the original screenshot itself remains unchanged.
+- T03: reported elevated pretrial external RTT; no attribution to the generated markers.
+- T04: earlier pretrial internal connectivity failures are reported without separate supporting screenshots in the reviewed set; degraded external ping (33% loss, mean RTT 3210.547 ms) and subsequent external recovery independently visible. Cause unknown; historical PASS_WITH_EXCEPTION retained.
+- T05: generation duration 22 s rather than 20 s; elevated external RTT and no demonstrated causal relationship to the burst.
+- Dedicated A04 frozen protocol ends prematurely in Section 3; master M5 protocol provides broad methodological context, but the detailed trial procedure was reconstructed retrospectively. No missing frozen text or unavailable contemporaneous evidence was fabricated.
+- HTTP evidence shows SERVER-1 checking its own HTTP service; internal ICMP provides separate interzone reachability evidence. Sampled pre/post observations do not establish continuous availability, cross-zone HTTP access, or absence of performance impact.
+- Recorded collector timestamps are not independently verified receipt times; the review does not establish source/collector synchronization, precise delivery latency, automated classification, a quantified baseline-to-burst frequency difference or sustained high-volume capacity. Source labels are not cryptographic attribution.
+
+**Closure decision:** CLOSED WITH LIMITATIONS, operator approval recorded on 2027-01-02, effective upon verification of the local archive SHA-256 and commit of the reconciliation and linked RTM update. The original A04 trial summary, results, screenshots and frozen protocol are retained unchanged. The dated F09 review report's proposed-disposition wording is a pre-approval snapshot; this register records the approved conditional disposition. No additional A04 trial is necessary solely to reconcile the original evidence. F10, F11 and F12 remain OPEN. No requirement or hypothesis is upgraded by this disposition.
+
 ### 4.3 Closed Finding — WP01-F01
 
 The five A01 packet captures were recovered from their previous M4 N03 location and copied into the intended M5 A01 directory.
@@ -423,7 +461,7 @@ The original copies were retained.
 
 ### 4.4 Open Findings and Research Dependencies
 
-The remaining open findings after approved F08 closure are WP01-F09 (A04 trial exceptions and evidence reconciliation), WP01-F10 (A04 delivery latency), WP01-F11 (differentiation thresholds), and WP01-F12 (telemetry security and access protection). They require a combination of evidence inspection, controlled measurements, operational verification, and explicit documentation of unresolved limitations.
+The remaining open findings after approved F09 closure are WP01-F10 (A04 delivery latency), WP01-F11 (differentiation thresholds), and WP01-F12 (telemetry security and access protection). They require a combination of evidence inspection, controlled measurements, operational verification, and explicit documentation of unresolved limitations.
 
 Their planned treatment is:
 
@@ -464,6 +502,7 @@ The audit confirmed that:
 - Five A01 packet captures were independently inspected at packet level.
 - The five A01 captures were recovered into the correct M5 directory and passed SHA-256 copy-integrity verification.
 - The recovered A01 captures were preserved in Git commit `46f2183` and pushed successfully to GitHub.
+- F09 independently corroborates all 100 intended historical A04 event identifiers, while retaining the original trial exceptions and unavailable supporting documentation.
 - Several measurement, operational, timestamp-correlation, and evidence-completeness limitations remain unresolved.
 
 These observations support continued research execution but do not establish complete satisfaction of all RC-002 requirements.
@@ -473,8 +512,8 @@ These observations support continued research execution but do not establish com
 | Classification | Number of Findings |
 |---|---:|
 | CLOSED | 1 |
-| CLOSED WITH LIMITATIONS | 7 |
-| OPEN | 4 |
+| CLOSED WITH LIMITATIONS | 8 |
+| OPEN | 3 |
 | TOTAL | 12 |
 
 WP01-F01 is closed following recovery, SHA-256 verification, Git preservation, and successful publication of the five A01 packet captures.
@@ -483,9 +522,9 @@ WP01-F02 is closed with limitations following independent visual inspection of a
 
 WP01-F05 is closed with limitations after the capture-drop claims were qualified in the audit report and RTM, and a capture-quality measurement procedure was documented for future trials. Historical capture-drop counts remain unverified because the ten inspected M4 N02 and M5 A01 captures contain no retained capture-interface statistics entries.
 
-WP01-F03, F04, F06 and F07 are closed with limitations as recorded in the corrective-action register. WP01-F08 is closed with limitations upon approval and commit of this reconciliation (Section 4.2.4). Summary counts are reconciled against all 12 register rows: one CLOSED, seven CLOSED WITH LIMITATIONS, and four OPEN. Eight of twelve findings are administratively closed; WP-01 as a whole is not complete.
+WP01-F03, F04, F06 and F07 are closed with limitations as recorded in the corrective-action register. WP01-F08 closure was recorded in commit `cb7cba1` (Section 4.2.4). WP01-F09 is closed with limitations subject to the approved checksum/commit gate (Section 4.2.5). Summary counts for the approved revision are reconciled against all 12 register rows: one CLOSED, eight CLOSED WITH LIMITATIONS, and three OPEN. Nine of twelve findings (75%) will be administratively dispositioned upon the approved commit; WP-01 as a whole is not complete.
 
-The remaining four findings (F09–F12) require additional verification, controlled experimentation, documentation, or formal acceptance of limitations. Administrative closure of selected findings with limitations does not resolve their underlying historical evidence gaps.
+The remaining three findings (F10–F12) require additional verification, controlled experimentation, documentation, or formal acceptance of limitations. Administrative closure of selected findings with limitations does not resolve their underlying historical evidence gaps.
 
 ### 5.3 Research Implications
 
@@ -504,7 +543,6 @@ The principal research implications are:
 
 The next WP-01 activities are:
 
-- F09: reconcile A04 trial exceptions, supporting records and protocol inconsistencies without reconstructing missing original evidence.
 - F10: validate time synchronization and measurement feasibility before making A04 event-delivery latency claims.
 - F11: define and test measurable differentiation criteria and thresholds; candidate feature differences observed in F08 are not a validation of classification performance.
 - F12: conduct authorized telemetry security and access-control verification.
@@ -519,6 +557,6 @@ After the remaining WP-01 checks, proceed with the selected M6 work packages acc
 
 The initial evidence inventory, consistency review, A01 capture recovery, and corrective-action register have been documented.
 
-Final WP-01 closure remains dependent on F09–F12, outstanding evidence/reference verification and requirements-traceability review. The F08 reconciliation and evidence manifest address the scoped comparator corrective action only.
+Final WP-01 closure remains dependent on F10–F12 after the F09 checksum/commit gate, outstanding evidence/reference verification and requirements-traceability review. F08 addresses its scoped comparator corrective action; F09 addresses historical A04 evidence reconciliation only.
 
 No unresolved finding should be represented as closed solely because this report has been prepared.

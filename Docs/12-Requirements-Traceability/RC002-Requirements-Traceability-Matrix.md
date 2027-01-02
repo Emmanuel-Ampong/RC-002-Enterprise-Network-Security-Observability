@@ -8,6 +8,8 @@
 **Status:** Draft — Evidence Mapping in Progress
 **Evidence update:** 2027-01-01 — WP01-F08 reconciliation; corrective-action disposition effective upon operator acceptance and commit. Overall requirement statuses remain unchanged.
 
+**Evidence update:** 2027-01-02 — WP01-F09 evidence reconciliation; operator approval recorded, effective upon destination archive checksum verification and commit. Overall requirement statuses remain unchanged.
+
 ---
 
 ## 1. Purpose
@@ -489,6 +491,8 @@ Original invalid D01, interrupted D02 and incomplete P04 blocks are preserved se
 - [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 
+**WP01-F09 A04 Trial Evidence (M6):** The original A04 counts are independently corroborated by the recovered historical collector extract: 100 of 100 intended identifiers, 20 unique per trial, none missing or duplicated. No new trial was generated. Original trial exceptions, incomplete frozen protocol, and timestamp limitations remain. This strengthens evidence of selected controlled activity visibility, not validated normal-versus-abnormal thresholds. **Requirement status: PASS WITH LIMITATION — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
+
 **Outstanding Verification Work:**
 - Strengthen comparable normal-versus-abnormal baselines.
 - Investigate unexplained telemetry gaps.
@@ -548,6 +552,8 @@ been demonstrated.
 
 - [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+
+**WP01-F09 Historical Marker Retrieval (M6):** A read-only source-specific Syslog search recovered all five historical A04 trial sequences, and an exact identifier-set comparison verified the expected 100 distinct markers. This demonstrates targeted marker retrieval and checking; it does not establish comprehensive time-based filtering, automated analytics or sender authentication. **Requirement status: PARTIAL — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
 
 **Outstanding Verification Work:**
 - Define reproducible telemetry search procedures.
@@ -685,6 +691,8 @@ from the retained artifacts alone.
 
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 - [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
+
+**WP01-F09 Evidence Preservation (M6):** The recovered historical A04 markers, dated verification record and internal checksum manifest are retained separately under datasets/M6-WP01-F09. The independently reconstructed archive and both embedded checksums matched reference hashes. Missing original generation and operational screenshots are not recreated or replaced; the original trial summary and frozen protocol remain intact. **Requirement status: PASS WITH LIMITATION — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
 
 **Outstanding Verification Work:**
 - Complete the requirements traceability review.
@@ -824,6 +832,8 @@ observations remain documented.
 - [Approved comparator protocol](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator-Protocol.md)
 - [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
 
+**WP01-F09 Reproducibility Qualification (M6):** The recovered extract validates historical event counts and the exact marker set. Four generation screenshots corroborate T02–T05 durations, but T01 generation evidence remains incomplete; the dedicated frozen A04 protocol ends prematurely in Section 3 and detailed procedure was reconstructed retrospectively. No independent experimental replication or complete pre-execution specification is established. **Requirement status: PASS WITH LIMITATION — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
+
 **Outstanding Verification Work:**
 - Review experimental instructions for completeness.
 - Confirm required configurations and dependencies.
@@ -900,6 +910,8 @@ complete, and full traceability has not yet been established.
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 - [M6 WP01 Evidence Audit](../14-M6-Research-Execution/RC002-M6-WP01-Evidence-Audit.md)
 
+**WP01-F09 Traceability Update (M6):** The original A04 result report, trial CSV, 31 supplied screenshots, recovered historical extract and verification manifest are reconciled to F09. The one-image difference from the historical audit inventory is explicitly documented. The audit and linked review record the remaining gaps and scoped disposition; all 19 requirement statuses remain unchanged. **Requirement status: PARTIAL — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
+
 **Outstanding Verification Work:**
 - Validate screenshot and dataset evidence references.
 - Verify that supporting artifacts substantiate the
@@ -975,6 +987,8 @@ collection has zero performance or availability impact.
 
 - [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
 - [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
+
+**WP01-F09 Operational Evidence Qualification (M6):** T01 and T04 retain their original PASS_WITH_EXCEPTION classifications. The reviewed screenshots support selected pre/post operational observations; some prechecks and T01 original operational screenshots remain unavailable. HTTP checks shown were local to SERVER-1, internal ICMP provides separate interzone evidence, and the checkpoints do not establish continuous availability or absence of performance impact. **Requirement status: PASS WITH LIMITATION — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
 
 **Outstanding Verification Work:**
 - Define essential connectivity and service requirements.
@@ -1114,6 +1128,8 @@ File hashing and reference comparisons have been verified for selected M6 artifa
 **WP01-F08 Integrity Verification (M6):** SHA-256 fingerprints of the 19 available unique original F08 PCAPNGs and nine raw-log archives are recorded, and all 79 included original archived evidence-file checksums were reverified. This demonstrates byte consistency of the selected available artifact copies and their reference fingerprints, not historical custody, authenticity before initial hashing, or complete telemetry delivery. Original missing/overwritten evidence and the earlier A02 marker gap remain explicitly documented. **Requirement status: PARTIAL — unchanged.**
 
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+
+**WP01-F09 A04 Integrity Verification (M6):** The recovered historical extract independently confirms 100/100 intended markers with zero missing or duplicate identifiers and matching source-field labels. Archive SHA-256 `29e6e22cdc6fe69ba86aa18b5ec6a5b87d2976dea1d775996a72ca19a73d8e7b` and both internal reference checksums were reverified; see the [recovered archive](../../datasets/M6-WP01-F09/F09-A04-Collector-Evidence.tar.gz). This verifies the scoped extracted evidence, not cryptographic sender authenticity, prior chain of custody, universal delivery or protection against unauthorized modification. The original A02 missing-marker limitation is unaffected. **Requirement status: PARTIAL — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
 
 **Outstanding Verification Work:**
 - Define integrity criteria for retained telemetry.
@@ -1340,6 +1356,8 @@ of documentation quality.
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
 - [M6 WP01 Evidence Audit](../14-M6-Research-Execution/RC002-M6-WP01-Evidence-Audit.md)
 
+**WP01-F09 Documentation Reconciliation (M6):** Trial evidence and known gaps are reconciled in a separate dated report. The original frozen A04 protocol is retained unchanged despite its incomplete Section 3; retrospective procedure is not presented as a complete pre-execution specification. Unavailable evidence, clock limitations, and original trial classifications remain explicit. **Requirement status: PASS WITH LIMITATION — unchanged.** See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
+
 **Outstanding Verification Work:**
 - Validate screenshot and dataset evidence references.
 - Verify that documented findings are supported by
@@ -1423,6 +1441,8 @@ enterprise-wide observability.
   which were observed at the collector.
 
 - F08 supplies a quantitative permitted/denied TCP/22 comparison and sampled recovery; the original M4 baseline remains unchanged. See [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md).
+
+- F09 validates exact historical A04 marker completeness in the recovered collector extract, without establishing a quantified normal-versus-abnormal event-rate comparison or classification thresholds. See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
 
 **Identified Gap:**
 - Normal HTTP request rates were not measured using
@@ -1528,6 +1548,8 @@ NFR-05, NFR-08
   supporting documentation.
 
 - F08 records a selected SHA-256 evidence inventory with 19 unique available captures, nine archives and 79 verified internal evidence-file hashes. See [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md).
+
+- F09 reconciles the five historical A04 trials using 31 supplied screenshots, the original documents and the recovered 100-record collector extract with independently verified archive and internal checksums. Remaining original evidence gaps are retained explicitly. See [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md).
 
 **Identified Gap:**
 - The cause of the missing A02 collector
@@ -1854,11 +1876,18 @@ The original WP-01 proposed activities and acceptance criteria are preserved abo
 
 **Execution Update — 2027-01-01:** WP01-F08's frozen TCP/22 comparator has been executed, audited and reconciled with the RTM and formal H2 wording. The disposition is CLOSED WITH LIMITATIONS upon operator acceptance and commit of this update. Evidence supports 25/25 NORMAL successes, 25/25 DENIED timeouts (50 matching DROP packets and 3000 IP bytes), and 25/25 primary RECOVERY successes. All three extra blocks remain documented, including five original P04 timeouts and later restart. The original A03 dataset remains unmodified.
 
-After approved F08 closure, the corrective-action register has one CLOSED, seven CLOSED WITH LIMITATIONS, and four OPEN (WP01-F09–F12). Overall WP-01 remains IN PROGRESS; no unrelated research gap, hypothesis or requirement is administratively closed by this update.
+After approved F08 closure, the corrective-action register had one CLOSED, seven CLOSED WITH LIMITATIONS, and four OPEN (WP01-F09–F12). Overall WP-01 remained IN PROGRESS; no unrelated research gap, hypothesis or requirement was administratively closed by that update.
 
 - [F08 consolidated results](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Results.md)
 - [F08 comparator analysis](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Comparator-Analysis.md)
 - [F08 evidence manifest](../14-M6-Research-Execution/RC002-WP01-F08-A03-Comparator/F08-Evidence-Manifest.md)
+
+**Execution Update — 2027-01-02:** WP01-F09 reconciles the five original A04 trials without repeating the experiment. The recovered historical collector extract includes exactly 100 distinct expected identifiers (20 per trial, no missing/duplicates), verified against the original summary and screenshots; the archive and its two internal checksums were independently reverified. The original T01/T04 exceptions, incomplete frozen protocol, missing original screenshots, and clock limitations remain documented. No precise delivery latency, continuous availability, validated threshold or secure attribution is established.
+
+**WP01-F09 Disposition:** CLOSED WITH LIMITATIONS, operator approval recorded 2027-01-02, effective upon destination archive checksum verification and commit. The approved register contains one CLOSED, eight CLOSED WITH LIMITATIONS and three OPEN (F10–F12); nine of twelve findings (75%) will be dispositioned upon commit. WP-01 remains IN PROGRESS. No requirement, hypothesis or research-gap status is upgraded by this finding.
+
+- [F09 A04 Evidence Reconciliation](../14-M6-Research-Execution/RC002-WP01-F09-A04-Reconciliation/F09-A04-Evidence-Reconciliation.md)
+- [F09 recovered historical A04 collector archive](../../datasets/M6-WP01-F09/F09-A04-Collector-Evidence.tar.gz)
 
 **Supporting Evidence:**
 
